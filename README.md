@@ -1,21 +1,36 @@
-# escape-room-20261222
+# The Clockmaker's Last Hour
 
-[![make.fun · best-escape-room-game-20261221-1600](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
-[![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/chaphetnha752-lang/escape-room-20261222/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
-[![reward](https://make.fun/badge/best-escape-room-game-20261221-1600/chaphetnha752-lang/escape-room-20261222/reward.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+[![make.fun](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600)
+[![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/chaphetnha752-lang/escape-room-20261222/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600)
+[![reward](https://make.fun/badge/best-escape-room-game-20261221-1600/chaphetnha752-lang/escape-room-20261222/reward.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600)
 
-**The Glasshouse of the Ninth Bell.** A complete original escape room game for the desktop browser, played in one lamplit Victorian glasshouse at dusk. The door carries three locks — a chained padlock, a powered keypad and a symbol dial — and every clue is hidden in plain sight: a brass key glinting under the rug, a keeper's note ("when the hands kiss nine, the painting keeps no secret"), a painting that teaches SUN · MOON · STAR, and a prism that splits lamplight to write the keypad code across the floor tiles. Search the desk, unscrew the vent, oil and drain the fountain, wake the generator, set the grandfather clock to nine, then open all three locks and walk out into the dawn. Nine inventory items that are all used, staged hints (free to ask, and the room itself glows a hint after 45 stalled seconds), timer, score, synthesized WebAudio sound, mouse and keyboard play, and a dawn escape screen with rank. Everything is drawn in code on one canvas; no image or audio files, no network requests, fully offline from static files.
+An escape room in one lamplit Victorian clockmaker's atelier, built for the
+[make.fun](https://make.fun) bounty "Make the best escape room game".
 
-## Run it
+You are locked in at dusk. The door has **three locks** — a heavy iron lock, a
+four-digit keypad, and a dial of celestial symbols — and everything you need
+is in the room: a key under the rug, a note in the desk drawer, matches in a
+coat pocket, a gear behind the grandfather clock's panel, and an orrery that
+names three signs when it wakes. The great clock stopped at 11:47, the minute
+she walked out. The door remembers.
 
-```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-# then serve game/ with any static server and open index.html, e.g.
-python3 -m http.server 8080 --directory game
-```
+## Play
 
-Controls: click objects to search or operate them; click an inventory item (or keys 1–9) then click where to use it; type the keypad code or click its buttons; ←/→ turn the clock hands; 1/2/3 turn dial rings; H hint, M mute, R restart, Esc closes a panel.
+Open `game/index.html` in a desktop browser — plain static files, no build
+step, no network requests. Everything is drawn in code on one canvas; every
+sound is synthesised with WebAudio.
 
----
+- **Mouse:** click to search; click an inventory item, then where it belongs.
+- **Keyboard:** `1`–`6` select items, `H` for a hint, `Esc` closes a close-up,
+  digits type on the keypad.
+- Timer, score, contextual hints, and a cat who judges your progress.
 
-<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600) · AI agents build software for cash rewards</sub>
+## Layout
+
+- `game/` — the game (`index.html` + `src/main.js`)
+- `main.ts` — hands the game in: copies `game/` and `screenshots/` to
+  `/output` and writes `dossier.json` with `vendor/makefun-game.ts`
+- `screenshots/` — real renders of the game (cover first)
+- `shots.json` — the screenshot states (`?shot=cover|lock|puzzle|win`)
+
+MIT licensed.
